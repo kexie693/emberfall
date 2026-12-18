@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall — Duel of the Ashen Court</title>
+<meta name="description" content="Emberfall is an original browser card game: outplay the Ashen Warden with creatures, spells and one stubborn ember.">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="embers" aria-hidden="true"></canvas>
+
+  <!-- Title screen -->
+  <section id="title-screen">
+    <div class="title-kicker">A DUEL OF THE ASHEN COURT</div>
+    <h1 class="title-logo">EMBERFALL</h1>
+    <p class="title-sub">You hold the <b>last ember</b>. The Ashen Warden wants it cold.
+      Spend energy, summon creatures, and burn his <b>30 health</b> to cinders first.</p>
+    <div id="title-cards" aria-hidden="true"></div>
+    <div class="title-rules">
+      <span><b>Energy</b> grows each round</span>
+      <span><b>GUARD</b> minions must be attacked first</span>
+      <span><b>RUSH</b> minions strike at once</span>
+      <span>Keys <b>1–8</b> pick a card, <b>E</b> ends turn</span>
+    </div>
+    <button id="start-btn" class="start-btn" type="button">Begin the Duel</button>
+    <p class="title-foot">Keyboard and mouse · one duel, about five minutes · sound on for the crackle</p>
+  </section>
+
+  <!-- Battle screen -->
+  <section id="battle-screen" hidden>
+    <main class="table" id="table">
+      <div class="hero-row">
+        <span id="foe-hero"></span>
+        <span class="spacer"></span>
+        <span id="foe-energy"></span>
+        <span id="foe-hand" class="foe-hand" aria-label="The Warden's hand"></span>
+      </div>
+
+      <div id="foe-board" class="board board-foe" aria-label="The Warden's board"></div>
+
+      <div class="mid-bar">
+        <span id="round-label" class="round-label">ROUND 1</span>
+        <span id="turn-label" class="turn-label turn-you">Your turn</span>
+        <span id="hint-bar" class="hint-bar"></span>
+      </div>
+
+      <div id="you-board" class="board board-you" aria-label="Your board"></div>
+
+      <div class="hero-row">
+        <span id="you-hero"></span>
+        <span class="spacer"></span>
+        <span id="you-energy"></span>
+      </div>
+
+      <div class="hand-row">
+        <div id="you-hand" class="hand" aria-label="Your hand"></div>
+        <div class="controls">
+          <button id="hero-power" class="hero-power" type="button">
+            <span id="hero-power-icon"></span>
+            <span><b>Ember Strike</b><small>Deal 1 damage to any target</small></span>
+            <span id="hero-power-cost" class="power-cost">2</span>
+          </button>
+          <button id="end-turn" class="end-turn" type="button">End Turn</button>
+        </div>
+      </div>
+    </main>
+
+    <aside class="rail">
+      <div class="rail-panel">
+        <h2>Battle Log</h2>
+        <ul id="battle-log"></ul>
+      </div>
+      <div class="rail-panel">
+        <h2>How to Play</h2>
+        <p class="howto">
+          Click a glowing card to play it. Click one of your ready minions, then a
+          <b>red-ringed target</b>, to attack. <b>Guard</b> minions block attacks on
+          everything behind them. Your energy refills and grows every round — spend it
+          all, then <b>End Turn</b> and watch the Warden answer.
+        </p>
+      </div>
+      <div class="rail-buttons">
+        <button id="mute-btn" class="rail-btn" type="button">Sound: On</button>
+        <button id="restart-btn" class="rail-btn" type="button">New Duel</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- End screen -->
+  <section id="end-screen" hidden>
+    <div class="end-panel">
+      <div id="end-emblem" class="end-emblem"></div>
+      <h2 id="end-title" class="end-title end-win">VICTORY</h2>
+      <p id="end-flavour" class="end-flavour"></p>
+      <div id="end-stats" class="end-stats"></div>
+      <button id="again-btn" class="start-btn" type="button">Duel Again</button>
+    </div>
+  </section>
+</div>
+
+<script src="src/cards.js"></script>
+<script src="src/state.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
