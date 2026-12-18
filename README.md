@@ -1,5 +1,11 @@
 # Emberfall — Duel of the Ashen Court
 
+[![make.fun bounty](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
+![rank](https://make.fun/badge/best-card-game-20261218-0000/kexie693/emberfall/rank.svg)
+![reward](https://make.fun/badge/best-card-game-20261218-0000/kexie693/emberfall/reward.svg)
+
+Entered in the [make.fun best card game bounty](https://make.fun/bounty/best-card-game-20261218-0000).
+
 An original browser card game. You hold the last ember; the Ashen Warden wants it
 cold. Spend growing energy on creatures and spells, trade minions through his
 Guards, and burn his 30 health to cinders before he does the same to you.
